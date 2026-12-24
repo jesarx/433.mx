@@ -1,0 +1,10 @@
+[
+  { "img": "1.jpg", "titulo": "Gesang ist Dasein", "fecha": "Martes 4 de agosto", "sede": "Posada Yolihuani" },
+  { "img": "2.jpg", "titulo": "Visiones en rojo", "fecha": "Miércoles 5 de agosto", "sede": "Antiguo Colegio Jesuita" },
+  { "img": "3.jpg", "titulo": "Soliloquios", "fecha": "Jueves 6 de agosto", "sede": "Fuente Aurora" },
+  { "img": "4.jpg", "titulo": "Instalación sonora", "fecha": "Viernes 7 de agosto", "sede": "Taller Azul Orquídea" },
+  { "img": "5.jpg", "titulo": "Motus volvellorum", "fecha": "Viernes 7 de agosto", "sede": "Antiguo Colegio Jesuita" },
+  { "img": "6.jpg", "titulo": "Ensamble de estudiantes 4′33″", "fecha": "Sábado 8 de agosto", "sede": "La Jacaranda Cultural" },
+  { "img": "7.jpg", "titulo": "In a Large Open Space", "fecha": "Domingo 9 de agosto", "sede": "Casa Werma" },
+  { "img": "8.jpg", "titulo": "Got Lost", "fecha": "Domingo 9 de agosto", "sede": "Antiguo Colegio Jesuita" }
+]

@@ -1,269 +1,101 @@
 ---
 layout: layouts/base.njk
-title: "Espacio para el sonido"
-show_location: true
 permalink: "/index.html"
+evento:
+  nombre: "Cuatro treinta y tres 2028"
+  inicio: "2028-07"
+  fin: "2028-07"
+  imagen: "marca/og-433-2028.jpg"
 ---
+{% import "partials/iconos.njk" as iconos %}
 
-{# ── HERO ── #}
-<section id="inicio" class="hero-bg min-h-screen flex items-center justify-center pt-20 pb-20">
-  <div class="mx-auto px-6 text-center">
-    <div class="fade-in">
-      <h1 class="sr-only">4'33'' — Espacio para el sonido. Encuentro de músicas clásicas contemporáneas en Pátzcuaro, Michoacán</h1>
-      <img src="/images/433_caracteres1.png" alt="Cuatro treinta y tres — espacio para el sonido" width="899" height="686" class="w-full max-w-md md:max-w-lg h-auto mx-auto mb-8">
-      <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-4xl mx-auto leading-relaxed">
-        Del martes 4 al domingo 9 de agosto del 2026<br>
-        Pátzcuaro, Michoacán
-      </p>
-      <div class="text-lg text-gray-700 max-w-4xl mx-auto leading-relaxed">
-        <p class="mb-4">Es un espacio de confluencia de una comunidad musical con oídos abiertos al sonido entendido en su amplio espectro.</p>
-        <p>Busca generar un encuentro intensivo entre diferentes agentes musicales que permita consolidar una labor dentro de las diversas formas de hacer, escuchar y pensar las músicas de nuestra época, así como de lo que ahora podemos considerar como la música clásica de la última etapa del Siglo XX.</p>
+{# ── 1. PRESENTACIÓN ── #}
+<section class="portada">
+  <picture>
+    <source media="(max-aspect-ratio: 4/5)" srcset="/images/marca/arte-2028-movil.webp">
+    <img src="/images/marca/arte-2028.webp" alt="" fetchpriority="high">
+  </picture>
+  <div class="px-6 pt-16 pb-28 md:pt-8 md:pb-20 text-center">
+    <h1>
+      <img src="/images/marca/logo-433.svg" alt="Cu4tro Tr3inta y Tr3s, espacio para el sonido" width="290" height="170" class="w-[min(72vw,24rem,44svh)] h-auto mx-auto">
+      <span class="block mt-9 text-[clamp(1.75rem,3.4vw,2.6rem)]">encuentro de músicas<br>clásicas contemporáneas</span>
+    </h1>
+    <p class="mt-6 text-tinta text-xl md:text-2xl font-medium leading-snug">julio 2028<br>Pátzcuaro, Michoacán, México</p>
+    {% if site.convocatoria_2028.abierta %}
+    <a href="{{ site.convocatoria_2028.url }}" class="btn btn-lleno mt-8">Convocatoria 2028</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-5 py-20 md:py-28">
+  <div class="grid gap-12 lg:grid-cols-[5fr_4fr] lg:gap-20">
+    <div>
+      <h2 class="titulo-seccion">Un espacio de confluencia de una comunidad musical con oídos abiertos al sonido</h2>
+      <p class="mt-8 max-w-[62ch]">Busca generar un encuentro intensivo entre diferentes agentes musicales que permita consolidar una labor dentro de las diversas formas de hacer, escuchar y pensar las músicas de nuestra época, así como de lo que ahora podemos considerar como la música clásica de la última etapa del Siglo XX.</p>
+      <p class="mt-5 max-w-[62ch]">En una intensa semana se concentran actores musicales para gestar una labor colectiva en torno a las músicas clásicas principalmente de mediados del Siglo XX y del Siglo XXI, donde habrá conciertos, estrenos de obras comisionadas, conferencias, conversatorios, clases de composición, trabajo con ensamble de estudiantes y ensayos abiertos.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-1 gap-10 lg:pt-3">
+      <div>
+        <h3 class="titulo-grupo">Actividades</h3>
+        <ul class="mt-4 divide-y divide-durazno/60 border-y border-durazno/60">
+          <li class="py-2.5">Conciertos</li>
+          <li class="py-2.5">Estrenos de obras comisionadas</li>
+          <li class="py-2.5">Conferencias</li>
+          <li class="py-2.5">Conversatorios</li>
+        </ul>
       </div>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
-        <a href="/docs/cartel-433-2026.webp" target="_blank" rel="noopener" class="btn-convocatoria text-lg px-8 py-3">Cartel</a>
-        <a href="/docs/programa-433-2026.pdf" target="_blank" rel="noopener" class="btn-convocatoria text-lg px-8 py-3">Programa</a>
+      <div>
+        <h3 class="titulo-grupo">Formación</h3>
+        <ul class="mt-4 divide-y divide-durazno/60 border-y border-durazno/60">
+          <li class="py-2.5">Clases de composición</li>
+          <li class="py-2.5">Trabajo con ensamble de estudiantes</li>
+          <li class="py-2.5">Ensayos abiertos</li>
+          <li class="py-2.5">Talleres especializados</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-{# ── FESTIVAL ── #}
-<section id="festival" class="py-20 bg-white">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="fade-in">
-      <h2 class="text-4xl md:text-5xl font-light text-gray-900 mb-12 text-center">Cuatro treinta y tres</h2>
-      <div class="prose prose-lg mx-auto text-gray-700 leading-relaxed">
-        <p class="text-xl mb-8">
-          En una intensa semana se concentran actores musicales del país para gestar una labor colectiva en torno a las músicas clásicas principalmente de mediados del Siglo XX y del Siglo XXI donde habrá conciertos, estrenos de obras comisionadas, conferencias, conversatorios, clases de composición, trabajo con ensamble de estudiantes, ensayos abiertos.
-        </p>
-        <div class="grid md:grid-cols-2 gap-8 mt-12">
-          <div class="space-y-4">
-            <h3 class="text-2xl font-medium text-gray-900">Actividades</h3>
-            <ul class="space-y-2 text-gray-700">
-              <li>• Conciertos</li>
-              <li>• Estrenos de obras comisionadas</li>
-              <li>• Conferencias</li>
-              <li>• Conversatorios</li>
-            </ul>
-          </div>
-          <div class="space-y-4">
-            <h3 class="text-2xl font-medium text-gray-900">Formación</h3>
-            <ul class="space-y-2 text-gray-700">
-              <li>• Clases de composición</li>
-              <li>• Trabajo con ensamble de estudiantes</li>
-              <li>• Ensayos abiertos</li>
-              <li>• Talleres especializados</li>
-            </ul>
-          </div>
-        </div>
+{# ── CONVOCATORIA 2028 ── #}
+{% if site.convocatoria_2028.abierta %}
+<section class="bg-tinta text-crema">
+  <div class="max-w-6xl mx-auto px-5 py-20 md:py-24 grid gap-12 lg:grid-cols-[5fr_4fr] lg:gap-20">
+    <div>
+      <h2 class="titulo-seccion text-crema">Concurso Iberoamericano de Comisión de Obra 2028</h2>
+      <p class="mt-6 max-w-[56ch]">Se asignarán hasta diez comisiones a compositoras y compositores de Iberoamérica, de entre 20 y 40 años, para estrenarse en Pátzcuaro en julio de 2028.</p>
+      <div class="flex flex-wrap gap-4 mt-9">
+        <a href="{{ site.convocatoria_2028.url }}" class="btn btn-claro">Leer las bases</a>
+        <a href="{{ site.convocatoria_2028.formulario }}" target="_blank" rel="noopener noreferrer" class="btn btn-claro-linea">Ir al formulario</a>
       </div>
     </div>
+    <dl class="self-center divide-y divide-niebla/50 border-y border-niebla/50">
+      <div class="py-4"><dt class="text-[#B9CAE6]">Cierre del formulario</dt><dd class="font-titulo font-semibold text-3xl">15 de marzo de 2027</dd></div>
+      <div class="py-4"><dt class="text-[#B9CAE6]">Resultados</dt><dd class="font-titulo font-semibold text-3xl">Últimos días de marzo de 2027</dd></div>
+      <div class="py-4"><dt class="text-[#B9CAE6]">Entrega de la obra</dt><dd class="font-titulo font-semibold text-3xl">31 de diciembre de 2027</dd></div>
+    </dl>
   </div>
 </section>
+{% endif %}
 
-{# ── PARTICIPANTES ── #}
-<section id="participantes" class="py-20 bg-gray-50">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="fade-in">
-
-      {# Macro for participant card #}
-      {% macro participanteCard(p) %}
-      <a href="/{{ p.slug }}/" class="group bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-all duration-300">
-        <div class="participant-card">
-          <img src="/{{ p.foto }}" alt="{{ p.nombre }}" class="participant-photo" loading="lazy" decoding="async">
-          <div>
-            <h3 class="text-xl font-medium text-gray-900 group-hover:text-gray-700 transition-colors">{{ p.nombre }}</h3>
-            {% if p.rol %}<p class="text-gray-600 mt-1">{{ p.rol }}</p>{% endif %}
-          </div>
-        </div>
-      </a>
-      {% endmacro %}
-
-      <h2 class="text-4xl md:text-5xl font-light text-gray-900 mb-12 text-center">Tutores composición 2026</h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {% for p in participantes.tutores_composicion %}
-          {{ participanteCard(p) }}
-        {% endfor %}
-      </div>
-
-      <h2 class="text-4xl md:text-5xl font-light text-gray-900 my-12 text-center">Tutores ensamble de estudiantes 2026</h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {% for p in participantes.tutores_ensamble %}
-          {{ participanteCard(p) }}
-        {% endfor %}
-      </div>
-
-      <h2 class="text-4xl md:text-5xl font-light text-gray-900 my-12 text-center">Participantes invitados 2026</h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {% for p in participantes.participantes_invitados %}
-          {{ participanteCard(p) }}
-        {% endfor %}
-      </div>
-
-      <h2 class="text-4xl md:text-5xl font-light text-gray-900 my-12 text-center">Compositores comisionados 2026</h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {% for p in participantes.compositores_comisionados %}
-          {{ participanteCard(p) }}
-        {% endfor %}
-      </div>
-
-    </div>
+{# ── 2. PRIMERA EMISIÓN (resumen; el contenido completo vive en su página) ── #}
+<section class="max-w-6xl mx-auto px-5 py-20 md:py-28">
+  <h2 class="titulo-seccion">Primera emisión 2026</h2>
+  <p class="mt-5 max-w-[56ch]">Del 4 al 9 de agosto de 2026, Pátzcuaro reunió siete conciertos, una instalación sonora, conversatorios, clases y ensayos abiertos. Aquí queda su memoria.</p>
+  <div class="grid grid-cols-2 md:grid-cols-12 gap-3 md:gap-4 mt-10">
+    <a href="/primera-emision-2026/#memoria" class="foto col-span-2 md:col-span-7 aspect-[3/2]"><img src="/images/memoria-2026/ensayo-raices.webp" alt="Cantante y trompetista ensayan junto al piano" class="!h-full object-cover" loading="lazy"></a>
+    <a href="/primera-emision-2026/#memoria" class="foto col-span-2 md:col-span-5 aspect-[3/2] md:aspect-auto md:relative"><img src="/images/memoria-2026/ensayo-hosokawa.webp" alt="Soprano y guitarrista tocan en un patio con vasijas de barro" class="!h-full md:absolute md:inset-0 object-cover" loading="lazy"></a>
+    <a href="/primera-emision-2026/#memoria" class="foto md:col-span-4 aspect-[3/2]"><img src="/images/memoria-2026/mini/visiones-en-rojo.webp" alt="Un músico toca en una sala iluminada por completo de rojo" class="!h-full object-cover" loading="lazy"></a>
+    <a href="/primera-emision-2026/#memoria" class="foto md:col-span-4 aspect-[3/2]"><img src="/images/memoria-2026/mini/primer-encuentro.webp" alt="Grupo reunido alrededor de una mesa bajo una sombrilla" class="!h-full object-cover" loading="lazy"></a>
+    <a href="/primera-emision-2026/#memoria" class="foto col-span-2 md:col-span-4 aspect-[3/2]"><img src="/images/memoria-2026/mini/clase-raul-davila.webp" alt="Estudiantes en torno a una mesa larga frente a un mapa mural" class="!h-full object-cover" loading="lazy"></a>
+  </div>
+  <div class="flex flex-wrap gap-4 mt-10">
+    <a href="/primera-emision-2026/" class="btn btn-lleno">Ver la primera emisión</a>
+    <a href="{{ site.youtube }}" target="_blank" rel="noopener noreferrer" class="btn btn-linea">{{ iconos.youtube() }} Nuestro canal de YouTube</a>
   </div>
 </section>
-{# ── CONCIERTOS ── #}
-
-<section id="conciertos" class="py-20 bg-gray-50">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="fade-in visible">
-      <h2 class="text-4xl md:text-5xl font-light text-gray-900 mb-12 text-center">Programación conciertos</h2>
-      <div class="grid md:grid-cols-4 gap-6">
-        {% set conciertos = [
-{ src: "images/conciertos/1.jpg" },
-{ src: "images/conciertos/2.jpg" },
-{ src: "images/conciertos/3.jpg" },
-{ src: "images/conciertos/4.jpg" },
-{ src: "images/conciertos/5.jpg" },
-{ src: "images/conciertos/6.jpg" },
-{ src: "images/conciertos/7.jpg" },
-{ src: "images/conciertos/8.jpg" }
-        ] %}
-        {% for c in conciertos %}
-        <img src="/{{ c.src }}" alt="Cartel de concierto {{ loop.index }}" width="900" height="1600" class="w-full rounded-xl shadow-md cursor-pointer hover:opacity-90 transition-opacity" loading="lazy" decoding="async" onclick="openLightbox(this)">
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-</section>
-
-{# ── LIGHTBOX ── #}
-<div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm" onclick="closeLightbox(event)">
-  <button onclick="closeLightbox(event)" class="absolute top-6 right-6 text-white hover:text-gray-300 transition-colors z-[101]">
-    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-    </svg>
-  </button>
-  <img id="lightbox-img" src="" alt="" class="max-w-[90vw] max-h-[90vh] rounded-xl shadow-2xl object-contain" onclick="event.stopPropagation()">
-</div>
-
-{# ── CONVOCATORIA ── #}
-<!--
-<section id="convocatoria" class="py-20 bg-white">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="fade-in">
-      <h2 class="text-4xl md:text-5xl font-light text-gray-900 mb-12 text-center">Convocatoria II 2026</h2>
-      <div class="max-w-4xl mx-auto">
-        <div class="bg-gray-50 p-12 rounded-xl text-center">
-          <p class="text-xl text-gray-700 mb-8 leading-relaxed">
-            Participa para inscribirte como estudiante a 4'33'' 2026
-          </p>
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="/convocatoria_ensamble_2026/" class="inline-block btn-convocatoria text-lg px-8 py-3">
-              Instrumentista para integrar Ensamble de estudiantes 4'33''
-            </a>
-            <a href="/convocatoria_compositores_2026/" class="inline-block btn-convocatoria text-lg px-8 py-3">
-              Compositores estudiantes
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
--->
-
-{# ── CONTACTO ── #}
-<section id="contacto" class="py-20 bg-gray-50">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="fade-in">
-      <h2 class="text-4xl md:text-5xl font-light text-gray-900 mb-12 text-center">contacto</h2>
-      <div class="max-w-2xl mx-auto text-center">
-        <p class="text-lg text-gray-700 mb-8">para más información...</p>
-        <div class="text-gray-600 space-y-4">
-          <p><span class="font-medium">email:</span> <a href="mailto:{{ site.email }}" class="text-gray-700 hover:text-gray-900 transition-colors">{{ site.email }}</a></p>
-          <!-- <p><span class="font-medium">ubicación:</span> conservatorio de uruapan. calle culver city 471. uruapan michoacán</p> -->
-          <p><span class="font-medium">fechas:</span> {{ site.fechas }}</p>
-          <div class="flex items-center justify-center gap-4 mt-8 pt-6 border-t border-gray-200">
-            <a href="{{ site.instagram }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="instagram">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="m12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-              </svg>
-            </a>
-            <a href="{{ site.facebook }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="facebook">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="m24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385h-3.047v-3.47h3.047v-2.642c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953h-1.514c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385c5.738-.9 10.126-5.864 10.126-11.854z"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-{# ── FOOTER LOGOS ── #}
-<div class="bg-white py-16 border-t border-gray-100">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="flex flex-col items-center space-y-12">
-
-      {% set logos = [
-        { src: "2_LOGOTIPO_fuenteaurora_DIGITAL_TRANSP.png", alt: "Fuente Aurora Club Social" },
-        { src: "Gobierno de Michoacán_idXveQM4vY_1.svg", alt: "Gobierno de Michoacán" },
-        { src: "Logo CCACJP 2023.svg", alt: "CCACJP" },
-        { src: "casawerma logo.png", alt: "Casa Werma" },
-        { src: "Zictrasobreblanco_3.png", alt: "Zictra Ensamble" },
-        { src: "Jacaranda.jpg", alt: "La Jacaranda Cultural" },
-        { src: "Orquídea.jpg", alt: "Taller Azul Orquídea" },
-        { src: "logo-posada-yolihuani-cuadro gris.jpg", alt: "Hotel Posada Yolihuani" }
-      ] %}
-
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-12 gap-y-10 w-full items-center">
-        {% for logo in logos %}
-        <div class="flex items-center justify-center h-24">
-          <img src="/images/logos/{{ logo.src | urlencode }}" alt="{{ logo.alt }}" class="max-h-20 max-w-full w-auto object-contain logo-hover" loading="lazy" decoding="async">
-        </div>
-        {% endfor %}
-      </div>
-
-      <div class="w-full flex justify-center pt-8 border-t border-gray-100">
-        <img src="/images/logos/SecretariaCultura_Sistema_Creacion_color.png" alt="Secretaría de Cultura — Sistema de Apoyos a la Creación y Proyectos Culturales" class="max-h-16 w-auto object-contain logo-hover" loading="lazy" decoding="async">
-      </div>
-
-    </div>
-  </div>
-</div>
 
 <script>
-  // Smooth scroll para links del navbar cuando estamos en el index
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        if (menu) menu.classList.add('hidden');
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
-
-  // Lightbox
-  function openLightbox(img) {
-    const lb = document.getElementById('lightbox');
-    document.getElementById('lightbox-img').src = img.src;
-    document.getElementById('lightbox-img').alt = img.alt;
-    lb.classList.remove('hidden');
-    lb.classList.add('flex');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLightbox() {
-    const lb = document.getElementById('lightbox');
-    lb.classList.add('hidden');
-    lb.classList.remove('flex');
-    document.body.style.overflow = '';
-  }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
-
-  // Stagger cards
-  document.querySelectorAll('#participantes .group').forEach((card, i) => {
-    card.style.transitionDelay = `${i * 100}ms`;
-  });
+  // Enlaces antiguos (433.mx/#participantes, #conciertos) → nueva página
+  if (['#participantes', '#conciertos'].includes(location.hash)) location.replace('/primera-emision-2026/' + location.hash);
 </script>

@@ -1,0 +1,107 @@
+---
+layout: layouts/base.njk
+title: "Primera emisión 2026"
+descripcion: "Memoria de la primera emisión de Cuatro treinta y tres, del 4 al 9 de agosto de 2026 en Pátzcuaro, Michoacán: fotografías, programa, participantes y conciertos."
+permalink: "/primera-emision-2026/index.html"
+og_imagen: "og-cartel.jpg"
+evento:
+  nombre: "Cuatro treinta y tres 2026"
+  inicio: "2026-08-04"
+  fin: "2026-08-09"
+  imagen: "og-cartel.jpg"
+---
+{% import "partials/iconos.njk" as iconos %}
+{% macro grupo(titulo, personas) %}
+<h3 class="titulo-grupo mt-14">{{ titulo }}</h3>
+<ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-8 md:gap-x-6 mt-6">
+  {% for p in personas %}
+  <li>
+    <a href="/{{ p.slug }}/" class="group block">
+      <span class="foto retrato{% if p.slug == 'zictraensamble' %} retrato-logo{% endif %}"><img src="/{{ p.foto }}" alt="" loading="lazy" decoding="async"></span>
+      <span class="block mt-3 font-titulo font-semibold text-[1.4rem] leading-tight text-tinta underline decoration-transparent decoration-2 underline-offset-4 group-hover:decoration-coral transition-colors">{{ p.nombre }}</span>
+      {% if p.rol %}<span class="block mt-1 text-base leading-snug">{{ p.rol }}</span>{% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+<header class="cabecera">
+  <div class="max-w-6xl mx-auto px-5 py-20 md:py-28 text-center">
+    <h1 class="text-[clamp(2.75rem,6.5vw,4.75rem)]">Primera emisión 2026</h1>
+    <p class="mt-4 text-tinta text-xl font-medium">4–9 de agosto de 2026<br>Pátzcuaro, Michoacán</p>
+  </div>
+</header>
+
+{# ── CARTEL Y PROGRAMA ── #}
+<section class="max-w-6xl mx-auto px-5 py-16 md:py-24 grid gap-10 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-16 md:items-center">
+  <a href="/docs/cartel-433-2026.webp" data-galeria="cartel" data-pie="Cartel de la primera emisión" class="foto max-w-[17rem]">
+    <img src="/images/cartel-2026-mini.webp" alt="Cartel de la primera emisión, con la programación del 4 al 9 de agosto de 2026" width="544" height="1184">
+  </a>
+  <div>
+    <h2 class="titulo-seccion">Seis días de música en Pátzcuaro</h2>
+    <p class="mt-5 max-w-[58ch]">Siete conciertos, una instalación sonora y cuatro conversatorios en espacios independientes de la ciudad y en el Antiguo Colegio Jesuita, además de clases de composición, ensamble de estudiantes y ensayos abiertos.</p>
+    <div class="flex flex-wrap gap-4 mt-8">
+      <a href="/docs/programa-433-2026.pdf" target="_blank" rel="noopener" class="btn btn-lleno">Programa de mano (PDF)</a>
+      <a href="/docs/cartel-433-2026.webp" target="_blank" rel="noopener" class="btn btn-linea">Cartel</a>
+      <a href="{{ site.youtube }}" target="_blank" rel="noopener noreferrer" class="btn btn-linea">{{ iconos.youtube() }} YouTube</a>
+    </div>
+    <p class="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+      <a href="#memoria" class="enlace">Fotografías</a>
+      <a href="#participantes" class="enlace">Participantes</a>
+      <a href="#conciertos" class="enlace">Conciertos</a>
+    </p>
+  </div>
+</section>
+
+{# ── MEMORIA FOTOGRÁFICA ── #}
+<section id="memoria" class="bg-crema">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-16 md:py-24">
+    <h2 class="titulo-seccion px-2 sm:px-0">Memoria fotográfica</h2>
+    <div class="mosaico mt-10">
+      {% for f in memoria2026 %}
+      <a href="/images/memoria-2026/{{ f.archivo }}" data-galeria="memoria" data-pie="{{ f.pie }}" class="foto"><img src="/images/memoria-2026/mini/{{ f.archivo }}" alt="{{ f.alt }}" width="{{ f.w }}" height="{{ f.h }}" loading="lazy" decoding="async"></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ── PARTICIPANTES ── #}
+<section id="participantes" class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+  <h2 class="titulo-seccion">Participantes</h2>
+  {{ grupo("Tutores composición 2026", participantes.tutores_composicion) }}
+  {{ grupo("Tutores ensamble de estudiantes 2026", participantes.tutores_ensamble) }}
+  {{ grupo("Participantes invitados 2026", participantes.participantes_invitados) }}
+  {{ grupo("Compositores comisionados 2026", participantes.compositores_comisionados) }}
+</section>
+
+{# ── CONCIERTOS ── #}
+<section id="conciertos" class="bg-noche">
+  <div class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+    <h2 class="titulo-seccion text-crema">Programación de conciertos</h2>
+    <ul class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-6 mt-10">
+      {% for c in conciertos2026 %}
+      <li>
+        <a href="/images/conciertos/{{ c.img }}" data-galeria="conciertos" data-pie="{{ c.titulo }}. {{ c.fecha }}, {{ c.sede }}" class="foto"><img src="/images/conciertos/{{ c.img }}" alt="Cartel de {{ c.titulo }}" width="900" height="1600" loading="lazy" decoding="async"></a>
+        <h3 class="mt-4 text-crema text-2xl">{{ c.titulo }}</h3>
+        <p class="mt-1 text-base leading-snug text-[#B9CAE6]">{{ c.fecha }}<br>{{ c.sede }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ── INSTITUCIONES Y ESPACIOS ── #}
+<section class="bg-white">
+  <div class="max-w-6xl mx-auto px-5 py-16 md:py-20">
+    <h2 class="titulo-grupo text-center">Espacios, ensambles e instituciones de la primera emisión</h2>
+    <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-10 gap-y-10 mt-12">
+      {% for logo in logos2026 %}
+      <li class="flex items-center justify-center h-24">
+        <img src="/images/logos/{{ logo.src | urlencode }}" alt="{{ logo.alt }}" class="max-h-24 max-w-full w-auto object-contain" loading="lazy" decoding="async">
+      </li>
+      {% endfor %}
+    </ul>
+    <img src="/images/logos/SecretariaCultura_Sistema_Creacion_color.png" alt="Secretaría de Cultura. Sistema de Apoyos a la Creación y Proyectos Culturales" class="w-full max-w-xl mx-auto mt-14" loading="lazy" decoding="async">
+  </div>
+</section>
