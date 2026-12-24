@@ -97,5 +97,5 @@ evento:
 
 <script>
   // Enlaces antiguos (433.mx/#participantes, #conciertos) → nueva página
-  if (['#participantes', '#conciertos'].includes(location.hash)) location.replace('/primera-emision-2026/' + location.hash);
+  if (['#participantes', '#conciertos'].includes(location.hash)) location.replace('/primera-emision-2026/' + location.hash.replace('#conciertos', ''));
 </script>

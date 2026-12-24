@@ -22,16 +22,6 @@
       "grupo": "tutores_composicion"
     },
     {
-      "slug": "marisoljimenez",
-      "nombre": "Marisol Jiménez",
-      "rol": "Compositora",
-      "foto": "images/participantes/marisoljimenez.jpg",
-      "bio": [
-        "Marisol Jiménez es compositora, intérprete y artista multidisciplinaria de Guadalajara, México, actualmente residente en Berlín. Su producción incluye numerosas obras de cámara y electrónicas, así como instalaciones sonoras e intermedias. La mayoría de sus obras acústicas, electrónicas y de medios mixtos consisten en esculturas sonoras de creación propia, objetos encontrados y materiales sonoros recopilados de sus propias grabaciones de campo, improvisaciones y performances. Obtuvo un doctorado en composición en la Universidad de Stanford en 2011 y una maestría en Artes en Mills College, Oakland, California (2005). Recientemente desarrolló el proyecto SENSUOUS MATTER, una instalación performativa a gran escala para máquinas autónomas intervenidas e intérpretes, que fue seleccionada para una beca inm-Funding en 2018 en Berlín. Jiménez ganó el 39.º Premio Internacional de Composición Irino en Tokio y recientemente se incorporó al Sistema Nacional de Creadores de Arte en México. Su obra ha sido interpretada y comisionada por destacados conjuntos e intérpretes de música nueva en Europa, Estados Unidos, Japón, Brasil y México."
-      ],
-      "grupo": "tutores_composicion"
-    },
-    {
       "slug": "edgarguzman",
       "nombre": "Edgar Guzmán",
       "rol": "Compositor",
@@ -189,16 +179,6 @@
       "foto": "images/participantes/samuelcedillo.jpg",
       "bio": [
         "Compositor mexicano de origen Mazahua. Estudió composición en el Conservatorio de las Rosas de Michoacán con Germán Romero. De sus influencias formativas posteriores a Romero, Cedillo considera principalmente a Emmanuel Nunes y Pierluigi Billone. Ha revisado su obra con compositores mexicanos y extranjeros. Su música se programa principalmente en Europa, Estados Unidos y América Latina. Su trayectoria cuenta con premios, reconocimientos, becas, grabaciones, comisiones, residencias y cursos. Su obra ha sido grabada en las casas disqueras Cero-Records (MX), Col-Legno y Kairos (AUS). Es miembro actual del Sistema Nacional de Creadores de Arte."
-      ],
-      "grupo": "tutores_composicion"
-    },
-    {
-      "slug": "marisoljimenez",
-      "nombre": "Marisol Jiménez",
-      "rol": "Compositora",
-      "foto": "images/participantes/marisoljimenez.jpg",
-      "bio": [
-        "Marisol Jiménez es compositora, intérprete y artista multidisciplinaria de Guadalajara, México, actualmente residente en Berlín. Su producción incluye numerosas obras de cámara y electrónicas, así como instalaciones sonoras e intermedias. La mayoría de sus obras acústicas, electrónicas y de medios mixtos consisten en esculturas sonoras de creación propia, objetos encontrados y materiales sonoros recopilados de sus propias grabaciones de campo, improvisaciones y performances. Obtuvo un doctorado en composición en la Universidad de Stanford en 2011 y una maestría en Artes en Mills College, Oakland, California (2005). Recientemente desarrolló el proyecto SENSUOUS MATTER, una instalación performativa a gran escala para máquinas autónomas intervenidas e intérpretes, que fue seleccionada para una beca inm-Funding en 2018 en Berlín. Jiménez ganó el 39.º Premio Internacional de Composición Irino en Tokio y recientemente se incorporó al Sistema Nacional de Creadores de Arte en México. Su obra ha sido interpretada y comisionada por destacados conjuntos e intérpretes de música nueva en Europa, Estados Unidos, Japón, Brasil y México."
       ],
       "grupo": "tutores_composicion"
     },

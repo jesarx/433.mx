@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Primera emisión 2026"
-descripcion: "Memoria de la primera emisión de Cuatro treinta y tres, del 4 al 9 de agosto de 2026 en Pátzcuaro, Michoacán: fotografías, programa, participantes y conciertos."
+descripcion: "Memoria de la primera emisión de Cuatro treinta y tres, del 4 al 9 de agosto de 2026 en Pátzcuaro, Michoacán: fotografías, programa y participantes."
 permalink: "/primera-emision-2026/index.html"
 og_imagen: "og-cartel.jpg"
 evento:
@@ -49,7 +49,6 @@ evento:
     <p class="mt-8 flex flex-wrap gap-x-6 gap-y-2">
       <a href="#memoria" class="enlace">Fotografías</a>
       <a href="#participantes" class="enlace">Participantes</a>
-      <a href="#conciertos" class="enlace">Conciertos</a>
     </p>
   </div>
 </section>
@@ -73,22 +72,6 @@ evento:
   {{ grupo("Tutores ensamble de estudiantes 2026", participantes.tutores_ensamble) }}
   {{ grupo("Participantes invitados 2026", participantes.participantes_invitados) }}
   {{ grupo("Compositores comisionados 2026", participantes.compositores_comisionados) }}
-</section>
-
-{# ── CONCIERTOS ── #}
-<section id="conciertos" class="bg-noche">
-  <div class="max-w-6xl mx-auto px-5 py-16 md:py-24">
-    <h2 class="titulo-seccion text-crema">Programación de conciertos</h2>
-    <ul class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-6 mt-10">
-      {% for c in conciertos2026 %}
-      <li>
-        <a href="/images/conciertos/{{ c.img }}" data-galeria="conciertos" data-pie="{{ c.titulo }}. {{ c.fecha }}, {{ c.sede }}" class="foto"><img src="/images/conciertos/{{ c.img }}" alt="Cartel de {{ c.titulo }}" width="900" height="1600" loading="lazy" decoding="async"></a>
-        <h3 class="mt-4 text-crema text-2xl">{{ c.titulo }}</h3>
-        <p class="mt-1 text-base leading-snug text-[#B9CAE6]">{{ c.fecha }}<br>{{ c.sede }}</p>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
 </section>
 
 {# ── INSTITUCIONES Y ESPACIOS ── #}
