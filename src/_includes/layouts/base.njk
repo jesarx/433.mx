@@ -1,13 +1,16 @@
+{% import "partials/iconos.njk" as iconos %}
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   {% include "partials/head.njk" %}
 </head>
-<body class="bg-white text-gray-800">
+<body class="bg-papel text-texto">
 
   {% include "partials/nav.njk" %}
 
+  <main id="contenido">
   {{ content | safe }}
+  </main>
 
   {% include "partials/footer.njk" %}
   {% include "partials/scripts.njk" %}

@@ -1,28 +1,30 @@
-<nav class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-sm z-50 border-b border-gray-100">
-  <div class="max-w-6xl mx-auto px-6 py-4">
-    <div class="flex items-center justify-between">
-      <a href="/" class="text-2xl font-light text-gray-900 hover:text-gray-700 transition-colors">
-        4'33''<span class="text-gray-500">.mx</span>
-      </a>
-      <div class="hidden md:flex items-center space-x-8">
-        <a href="/#inicio" class="nav-link text-gray-700 hover:text-gray-900">Inicio</a>
-        <a href="/#participantes" class="nav-link text-gray-700 hover:text-gray-900">Participantes</a>
-        <a href="/#contacto" class="nav-link text-gray-700 hover:text-gray-900">Contacto</a>
-      </div>
-      <div class="md:hidden">
-        <button id="mobile-menu-btn" class="text-gray-700 hover:text-gray-900">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
-      </div>
+{% set enlaces = [
+  { url: "/", texto: "Presentación" },
+  { url: site.convocatoria_2028.url, texto: "Convocatoria 2028" },
+  { url: "/primera-emision-2026/", texto: "Primera emisión 2026" }
+] %}
+<a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-papel focus:px-4 focus:py-2">Saltar al contenido</a>
+<nav class="sticky top-0 z-40 bg-papel border-b border-durazno/50" aria-label="Principal">
+  <div class="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between gap-6">
+    <a href="/" class="flex-shrink-0">
+      <img src="/images/marca/logo-433-corto.svg" alt="Cu4tro Tr3inta y Tr3s, inicio" width="290" height="170" class="h-14 w-auto">
+    </a>
+    <div class="hidden lg:flex items-center gap-8">
+      {% for e in enlaces %}
+      <a href="{{ e.url }}" class="nav-link"{% if page.url == e.url %} aria-current="page"{% endif %}>{{ e.texto }}</a>
+      {% endfor %}
+      <a href="#contacto" class="nav-link">Contacto</a>
+      <a href="{{ site.youtube }}" target="_blank" rel="noopener noreferrer" class="icono-social text-coral -ml-2" aria-label="Canal de YouTube">{{ iconos.youtube() }}</a>
     </div>
+    <button id="boton-menu" type="button" class="lg:hidden inline-flex items-center justify-center w-12 h-12 -mr-3 text-tinta" aria-label="Menú" aria-expanded="false" aria-controls="menu-movil">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
-  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
-    <div class="px-6 py-4 space-y-4">
-      <a href="/#inicio" class="block text-gray-700 hover:text-gray-900">Inicio</a>
-      <a href="/#participantes" class="block text-gray-700 hover:text-gray-900">Participantes</a>
-      <a href="/#contacto" class="block text-gray-700 hover:text-gray-900">Contacto</a>
-    </div>
+  <div id="menu-movil" class="hidden lg:hidden border-t border-durazno/50 px-5 py-3">
+    {% for e in enlaces %}
+    <a href="{{ e.url }}" class="block py-3 text-tinta font-medium"{% if page.url == e.url %} aria-current="page"{% endif %}>{{ e.texto }}</a>
+    {% endfor %}
+    <a href="#contacto" class="block py-3 text-tinta font-medium">Contacto</a>
+    <a href="{{ site.youtube }}" target="_blank" rel="noopener noreferrer" class="block py-3 text-tinta font-medium">YouTube</a>
   </div>
 </nav>

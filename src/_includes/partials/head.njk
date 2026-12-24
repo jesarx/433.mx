@@ -1,51 +1,50 @@
+{% set titulo_pagina = (title + " — Cuatro treinta y tres") if title else "Cuatro treinta y tres — Encuentro de músicas clásicas contemporáneas" %}
+{% set descripcion_pagina = descripcion or ("Encuentro de músicas clásicas contemporáneas. " + site.fechas + ", " + site.lugar + ".") %}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{% if title %}{{ title }} — {% endif %}{{ site.site_name }} Festival</title>
-<meta name="description" content="4'33'' — Espacio para el sonido. Encuentro de músicas clásicas contemporáneas. {{ site.fechas }}, {{ site.lugar }}.">
+<title>{{ titulo_pagina }}</title>
+<meta name="description" content="{{ descripcion_pagina }}">
+{% if noindex %}<meta name="robots" content="noindex">{% endif %}
+<meta name="theme-color" content="#FEF8F0">
 <link rel="canonical" href="{{ site.site_url }}{{ page.url }}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="{% if title %}{{ title }} — {% endif %}{{ site.site_name }} Festival">
-<meta property="og:description" content="Encuentro de músicas clásicas contemporáneas. {{ site.fechas }}, {{ site.lugar }}.">
+<meta property="og:title" content="{{ titulo_pagina }}">
+<meta property="og:description" content="{{ descripcion_pagina }}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="{{ site.site_name }}.mx">
+<meta property="og:site_name" content="Cuatro treinta y tres">
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="{{ site.site_url }}{{ page.url }}">
-<meta property="og:image" content="{{ site.site_url }}/images/og-cartel.jpg">
+<meta property="og:image" content="{{ site.site_url }}/images/{{ og_imagen or "marca/og-433-2028.jpg" }}">
 <meta name="twitter:card" content="summary_large_image">
-{% if page.url == "/" %}
+<link rel="preload" href="/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/tailwind.css">
+<link rel="stylesheet" href="/css/main.css">
+{% if evento %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Festival",
-  "name": "4'33'' — Espacio para el sonido",
-  "description": "Encuentro de músicas clásicas contemporáneas: conciertos, estrenos de obras comisionadas, conferencias, conversatorios y clases de composición.",
-  "startDate": "2026-08-04",
-  "endDate": "2026-08-09",
+  "name": "{{ evento.nombre }}",
+  "description": "{{ descripcion_pagina }}",
+  "startDate": "{{ evento.inicio }}",
+  "endDate": "{{ evento.fin }}",
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "location": {
     "@type": "Place",
     "name": "Pátzcuaro",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Pátzcuaro",
-      "addressRegion": "Michoacán",
-      "addressCountry": "MX"
-    }
+    "address": { "@type": "PostalAddress", "addressLocality": "Pátzcuaro", "addressRegion": "Michoacán", "addressCountry": "MX" }
   },
-  "image": ["{{ site.site_url }}/images/og-cartel.jpg"],
-  "url": "{{ site.site_url }}/",
+  "image": ["{{ site.site_url }}/images/{{ evento.imagen }}"],
+  "url": "{{ site.site_url }}{{ page.url }}",
   "organizer": {
     "@type": "Organization",
-    "name": "4'33'' — Espacio para el sonido",
+    "name": "Cuatro treinta y tres",
     "url": "{{ site.site_url }}",
-    "email": "{{ site.email }}"
+    "email": "{{ site.email }}",
+    "sameAs": ["{{ site.youtube }}", "{{ site.instagram }}", "{{ site.facebook }}"]
   }
 }
 </script>
 {% endif %}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/css/tailwind.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/main.css">
